@@ -1,0 +1,13 @@
+{
+  "name": "hydra",
+  "private": true,
+  "workspaces": [
+    "extensions/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "lint": "echo \"No root lint configured\"",
+    "test": "echo \"No root tests configured\""
+  }
+}

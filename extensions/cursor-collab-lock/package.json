@@ -1,0 +1,71 @@
+{
+  "name": "cursor-collab-lock",
+  "displayName": "Cursor Collab Locks",
+  "description": "Coordinate Cursor agents with region-level locks backed by the Hydra orchestrator.",
+  "version": "0.1.0",
+  "publisher": "hydra",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "categories": ["Other"],
+  "contributes": {
+    "configuration": {
+      "title": "Cursor Collab",
+      "properties": {
+        "cursorCollab.agentId": {
+          "type": "string",
+          "description": "Unique identifier for this agent/developer.",
+          "default": ""
+        },
+        "cursorCollab.orchestratorUrl": {
+          "type": "string",
+          "description": "Hydra orchestrator base URL.",
+          "default": "http://localhost:4321"
+        },
+        "cursorCollab.repoId": {
+          "type": "string",
+          "description": "Repository identifier override (auto-detected by default).",
+          "default": ""
+        },
+        "cursorCollab.lockHoldMs": {
+          "type": "number",
+          "description": "Desired lock TTL in milliseconds.",
+          "default": 120000
+        },
+        "cursorCollab.enableCommitPushOption": {
+          "type": "boolean",
+          "description": "Offer a Commit & Push option before releasing a lock.",
+          "default": true
+        },
+        "cursorCollab.enableDiffSharing": {
+          "type": "boolean",
+          "description": "Share git diffs with the orchestrator for auto-reconciliation.",
+          "default": true
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "build": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package",
+    "lint": "echo 'no lint configured'"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/vscode": "1.90.0",
+    "@types/ws": "^8.5.10",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "undici": "^6.19.7",
+    "ws": "^8.17.0"
+  }
+}
